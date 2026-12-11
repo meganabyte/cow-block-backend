@@ -1,0 +1,28 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod # the oldest Go the module supports
+
+      - name: cowblock
+        run: |
+          go vet ./...
+          go test -race ./...
+
+      # nbdserver is its own module, so ./... above doesn't reach it. Its
+      # end-to-end script needs sudo and the nbd module, so only the unit
+      # tests run here.
+      - name: nbdserver
+        working-directory: nbdserver
+        run: |
+          go vet ./...
+          go test -race ./...

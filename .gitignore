@@ -1,0 +1,5 @@
+# Built by `go build` in nbdserver/
+/nbdserver/nbdserver
+/measure/snapstat/snapstat
+.claude
+*.img
